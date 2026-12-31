@@ -2,7 +2,7 @@
 
 Een publieke AI-API die moeilijke Nederlandse brieven herschrijft in duidelijke taal (niveau A2 of B1).
 
-**Publieke URL:** `https://VUL-IN.workers.dev` (met documentatie en een testformulier op de startpagina)
+**Publieke URL:** `https://klaretaal-api.klaretaal-api.workers.dev` (met documentatie en een testformulier op de startpagina)
 
 ## Welk probleem lost dit op?
 
@@ -18,21 +18,46 @@ Brieven van overheid, bank, verzekeraar of school zijn vaak moeilijk te lezen. W
 | `niveau` | nee | `A2` of `B1` (standaard `B1`) |
 
 ```bash
-curl -X POST https://VUL-IN.workers.dev/v1/vereenvoudig \
+curl -X POST https://klaretaal-api.klaretaal-api.workers.dev/v1/vereenvoudig \
   -H 'Content-Type: application/json' \
   -d '{"tekst": "Ingevolge artikel 4:5 van de Algemene wet bestuursrecht wordt u in de gelegenheid gesteld uw aanvraag binnen twee weken na dagtekening van dit schrijven aan te vullen.", "niveau": "B1"}'
 ```
 
-Vorm van het antwoord (geschreven voorbeeld; vervang dit door een echt antwoord van je eigen API):
+Echt antwoord van de API op dit verzoek (1 januari 2027; de AI formuleert het niet elke keer hetzelfde):
 
 ```json
 {
   "niveau": "B1",
-  "eenvoudige_tekst": "Je aanvraag is nog niet compleet. Je kunt hem aanvullen. Doe dit binnen twee weken na de datum op deze brief.",
-  "kernpunten": ["Je aanvraag is nog niet compleet."],
-  "acties": [{ "wat": "Vul je aanvraag aan.", "deadline": "binnen twee weken na de datum op de brief" }],
-  "moeilijke_woorden": [{ "woord": "dagtekening", "uitleg": "de datum op de brief" }],
-  "meta": { "model": "@cf/mistralai/mistral-small-3.1-24b-instruct", "tekens_invoer": 171 }
+  "eenvoudige_tekst": "Volgens artikel 4:5 van de Algemene wet bestuursrecht kun je je aanvraag binnen twee weken aanvullen. De twee weken beginnen vanaf de datum op dit schrijven.",
+  "kernpunten": [
+    "Je kunt je aanvraag aanvullen.",
+    "Je hebt twee weken de tijd.",
+    "De twee weken beginnen vanaf de datum op dit schrijven."
+  ],
+  "acties": [
+    {
+      "wat": "Je aanvraag aanvullen.",
+      "deadline": "twee weken na de datum op dit schrijven"
+    }
+  ],
+  "moeilijke_woorden": [
+    {
+      "woord": "Ingevolge",
+      "uitleg": "Volgens"
+    },
+    {
+      "woord": "gesteld",
+      "uitleg": "kun je"
+    },
+    {
+      "woord": "dagtekening",
+      "uitleg": "datum"
+    }
+  ],
+  "meta": {
+    "model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "tekens_invoer": 167
+  }
 }
 ```
 
